@@ -1,0 +1,638 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Fern & Bean — Menu</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,wght@0,400;0,600;0,700;1,500&family=Work+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --olive:#2f3b2a;
+    --olive-deep:#212b1d;
+    --cream:#f6efe2;
+    --paper:#fbf7ee;
+    --rust:#c1502e;
+    --mustard:#d9a441;
+    --ink:#26241f;
+    --line: rgba(38,36,31,0.15);
+    --radius: 4px;
+  }
+  *{box-sizing:border-box;}
+  html,body{margin:0;padding:0;}
+  body{
+    background:var(--cream);
+    color:var(--ink);
+    font-family:'Work Sans', sans-serif;
+    line-height:1.5;
+  }
+  h1,h2,h3,.display{
+    font-family:'Fraunces', serif;
+  }
+  a{color:inherit;}
+
+  /* ---------- Header ---------- */
+  header{
+    background:var(--olive);
+    color:var(--cream);
+    padding:64px 24px 88px;
+    text-align:center;
+    position:relative;
+    overflow:hidden;
+  }
+  header::after{
+    content:"";
+    position:absolute;
+    left:0; right:0; bottom:0;
+    height:36px;
+    background:var(--cream);
+    clip-path: polygon(0% 100%, 4% 40%, 8% 100%, 12% 40%, 16% 100%, 20% 40%, 24% 100%, 28% 40%, 32% 100%, 36% 40%, 40% 100%, 44% 40%, 48% 100%, 52% 40%, 56% 100%, 60% 40%, 64% 100%, 68% 40%, 72% 100%, 76% 40%, 80% 100%, 84% 40%, 88% 100%, 92% 40%, 96% 100%, 100% 40%, 100% 100%);
+  }
+  .eyebrow{
+    letter-spacing:.2em;
+    text-transform:uppercase;
+    font-size:12px;
+    color:var(--mustard);
+    font-weight:600;
+    margin-bottom:14px;
+  }
+  header h1{
+    font-size:clamp(38px,7vw,64px);
+    font-weight:700;
+    margin:0 0 10px;
+    font-style:italic;
+  }
+  header p.sub{
+    max-width:520px;
+    margin:0 auto;
+    color:rgba(246,239,226,0.75);
+    font-size:15px;
+  }
+
+  /* ---------- Layout ---------- */
+  .wrap{
+    max-width:1080px;
+    margin:0 auto;
+    padding:0 24px 80px;
+  }
+
+  /* Filter tabs */
+  .filters{
+    display:flex;
+    gap:10px;
+    flex-wrap:wrap;
+    justify-content:center;
+    margin:36px 0 44px;
+  }
+  .filters button{
+    font-family:'Work Sans',sans-serif;
+    font-weight:600;
+    font-size:13px;
+    letter-spacing:.03em;
+    text-transform:uppercase;
+    padding:10px 20px;
+    border-radius:999px;
+    border:1px solid var(--olive);
+    background:transparent;
+    color:var(--olive);
+    cursor:pointer;
+    transition:all .2s ease;
+  }
+  .filters button:hover{ background:rgba(47,59,42,0.08); }
+  .filters button.active{
+    background:var(--olive);
+    color:var(--cream);
+  }
+
+  /* search */
+  .search-row{
+    display:flex;
+    justify-content:center;
+    margin-bottom:8px;
+  }
+  .search-row input{
+    width:100%;
+    max-width:360px;
+    padding:11px 16px;
+    border-radius:999px;
+    border:1px solid var(--line);
+    background:var(--paper);
+    font-family:'Work Sans',sans-serif;
+    font-size:14px;
+    outline:none;
+  }
+  .search-row input:focus{ border-color:var(--rust); }
+
+  /* Menu grid */
+  .category-block{ margin-bottom:52px; }
+  .category-title{
+    display:flex;
+    align-items:baseline;
+    gap:14px;
+    margin-bottom:22px;
+  }
+  .category-title h2{
+    font-size:26px;
+    font-weight:600;
+    margin:0;
+    color:var(--olive);
+  }
+  .category-title .tag{
+    font-size:11px;
+    letter-spacing:.15em;
+    text-transform:uppercase;
+    color:var(--rust);
+    font-weight:600;
+  }
+  .category-title::after{
+    content:"";
+    flex:1;
+    height:1px;
+    background:repeating-linear-gradient(90deg, var(--line) 0 6px, transparent 6px 12px);
+  }
+
+  .grid{
+    display:grid;
+    grid-template-columns:repeat(auto-fill, minmax(260px,1fr));
+    gap:18px;
+  }
+  .dish{
+    background:var(--paper);
+    border:1px solid var(--line);
+    border-radius:var(--radius);
+    padding:18px 18px 16px;
+    display:flex;
+    flex-direction:column;
+    gap:8px;
+    transition:transform .15s ease, box-shadow .15s ease;
+  }
+  .dish:hover{
+    transform:translateY(-3px);
+    box-shadow:0 10px 24px rgba(38,36,31,0.10);
+  }
+  .dish-top{
+    display:flex;
+    justify-content:space-between;
+    gap:12px;
+    align-items:baseline;
+  }
+  .dish-name{
+    font-family:'Fraunces',serif;
+    font-weight:600;
+    font-size:18px;
+  }
+  .dish-price{
+    font-weight:700;
+    color:var(--rust);
+    white-space:nowrap;
+    font-variant-numeric: tabular-nums;
+  }
+  .dish-desc{
+    font-size:13.5px;
+    color:rgba(38,36,31,0.65);
+    flex:1;
+  }
+  .dish-bottom{
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+    margin-top:6px;
+  }
+  .badge{
+    font-size:10.5px;
+    text-transform:uppercase;
+    letter-spacing:.08em;
+    padding:3px 8px;
+    border-radius:999px;
+    background:rgba(217,164,65,0.18);
+    color:#8a6316;
+    font-weight:600;
+  }
+  .add-btn{
+    border:none;
+    background:var(--olive);
+    color:var(--cream);
+    font-weight:600;
+    font-size:13px;
+    padding:8px 14px;
+    border-radius:999px;
+    cursor:pointer;
+    transition:background .2s ease;
+  }
+  .add-btn:hover{ background:var(--olive-deep); }
+  .add-btn:active{ transform:scale(.96); }
+
+  .empty-state{
+    text-align:center;
+    padding:60px 20px;
+    color:rgba(38,36,31,0.5);
+    font-style:italic;
+    font-family:'Fraunces',serif;
+    font-size:18px;
+  }
+
+  /* ---------- Order ticket (cart) ---------- */
+  .ticket-toggle{
+    position:fixed;
+    right:22px;
+    bottom:22px;
+    background:var(--rust);
+    color:var(--cream);
+    border:none;
+    border-radius:999px;
+    padding:14px 20px;
+    font-weight:700;
+    font-family:'Work Sans',sans-serif;
+    font-size:14px;
+    box-shadow:0 8px 20px rgba(193,80,46,0.4);
+    cursor:pointer;
+    z-index:40;
+    display:flex;
+    align-items:center;
+    gap:8px;
+  }
+  .ticket-toggle .count{
+    background:var(--cream);
+    color:var(--rust);
+    border-radius:50%;
+    width:22px;height:22px;
+    display:flex;align-items:center;justify-content:center;
+    font-size:12px;
+  }
+
+  .ticket-panel{
+    position:fixed;
+    top:0; right:0;
+    height:100%;
+    width:340px;
+    max-width:90vw;
+    background:var(--paper);
+    box-shadow:-12px 0 30px rgba(0,0,0,0.15);
+    transform:translateX(100%);
+    transition:transform .3s ease;
+    z-index:50;
+    display:flex;
+    flex-direction:column;
+  }
+  .ticket-panel.open{ transform:translateX(0); }
+  .ticket-header{
+    background:var(--olive);
+    color:var(--cream);
+    padding:22px 20px;
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+  }
+  .ticket-header h3{ margin:0; font-size:20px; font-style:italic; }
+  .ticket-close{
+    background:none;border:none;color:var(--cream);
+    font-size:22px;cursor:pointer;line-height:1;
+  }
+  .ticket-items{
+    flex:1;
+    overflow-y:auto;
+    padding:16px 20px;
+    display:flex;
+    flex-direction:column;
+    gap:14px;
+  }
+  .ticket-empty{
+    color:rgba(38,36,31,0.45);
+    font-style:italic;
+    text-align:center;
+    margin-top:40px;
+    font-family:'Fraunces',serif;
+  }
+  .ticket-item{
+    display:flex;
+    justify-content:space-between;
+    gap:10px;
+    align-items:flex-start;
+    border-bottom:1px dashed var(--line);
+    padding-bottom:12px;
+  }
+  .ti-name{ font-weight:600; font-size:14px; }
+  .ti-price{ font-size:12.5px; color:rgba(38,36,31,0.55); }
+  .qty-controls{
+    display:flex;
+    align-items:center;
+    gap:8px;
+    margin-top:6px;
+  }
+  .qty-controls button{
+    width:22px;height:22px;
+    border-radius:50%;
+    border:1px solid var(--line);
+    background:var(--cream);
+    cursor:pointer;
+    font-weight:700;
+    line-height:1;
+  }
+  .ti-remove{
+    background:none;
+    border:none;
+    color:var(--rust);
+    font-size:12px;
+    cursor:pointer;
+    text-decoration:underline;
+    align-self:flex-start;
+  }
+  .ticket-footer{
+    border-top:1px solid var(--line);
+    padding:18px 20px 22px;
+  }
+  .ticket-row{
+    display:flex;
+    justify-content:space-between;
+    font-size:14px;
+    margin-bottom:6px;
+    color:rgba(38,36,31,0.7);
+  }
+  .ticket-total{
+    display:flex;
+    justify-content:space-between;
+    font-family:'Fraunces',serif;
+    font-weight:700;
+    font-size:20px;
+    margin:10px 0 16px;
+  }
+  .checkout-btn{
+    width:100%;
+    background:var(--rust);
+    color:var(--cream);
+    border:none;
+    padding:13px;
+    border-radius:999px;
+    font-weight:700;
+    font-size:14px;
+    cursor:pointer;
+  }
+  .checkout-btn:hover{ background:#a34426; }
+
+  .overlay{
+    position:fixed; inset:0;
+    background:rgba(0,0,0,0.25);
+    opacity:0; pointer-events:none;
+    transition:opacity .3s ease;
+    z-index:45;
+  }
+  .overlay.show{ opacity:1; pointer-events:auto; }
+
+  footer{
+    text-align:center;
+    padding:30px 20px 40px;
+    font-size:12.5px;
+    color:rgba(38,36,31,0.5);
+  }
+
+  @media (max-width:520px){
+    header{ padding:50px 18px 70px; }
+    .ticket-panel{ width:100vw; max-width:100vw; }
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="eyebrow">Est. — Neighborhood Coffeehouse</div>
+  <h1>Fern &amp; Bean</h1>
+  <p class="sub">Small-batch coffee, fresh bakes. Browse today's menu and build your order below.</p>
+</header>
+
+<div class="wrap">
+
+  <div class="search-row">
+    <input type="text" id="searchInput" placeholder="Search the menu…" />
+  </div>
+
+  <div class="filters" id="filters"></div>
+
+  <div id="menuContainer"></div>
+
+</div>
+
+<footer>Fern &amp; Bean · Open daily 7:00–18:00 · Prices in USD</footer>
+
+<button class="ticket-toggle" id="ticketToggle">
+  🧾 Your Order <span class="count" id="ticketCount">0</span>
+</button>
+
+<div class="overlay" id="overlay"></div>
+<div class="ticket-panel" id="ticketPanel">
+  <div class="ticket-header">
+    <h3>Your Order</h3>
+    <button class="ticket-close" id="ticketClose">×</button>
+  </div>
+  <div class="ticket-items" id="ticketItems"></div>
+  <div class="ticket-footer">
+    <div class="ticket-row"><span>Subtotal</span><span id="subtotal">$0.00</span></div>
+    <div class="ticket-row"><span>Tax (8%)</span><span id="tax">$0.00</span></div>
+    <div class="ticket-total"><span>Total</span><span id="total">$0.00</span></div>
+    <button class="checkout-btn" id="checkoutBtn">Place Order</button>
+  </div>
+</div>
+
+<script>
+  const MENU = [
+    { id:1, cat:"Coffee", name:"Drip Coffee", desc:"Our house blend, brewed fresh all day.", price:3.5 },
+    { id:2, cat:"Coffee", name:"Cappuccino", desc:"Double espresso, steamed milk, thick foam.", price:4.5, badge:"Popular" },
+    { id:3, cat:"Coffee", name:"Caramel Latte", desc:"Espresso, steamed milk, house caramel syrup.", price:5, badge:"Chef's Pick" },
+    { id:4, cat:"Coffee", name:"Cold Brew", desc:"Steeped 18 hours, served over ice.", price:4.75 },
+
+    { id:5, cat:"Tea", name:"Matcha Latte", desc:"Ceremonial-grade matcha, steamed oat milk.", price:5, badge:"Popular" },
+    { id:6, cat:"Tea", name:"Chai Latte", desc:"House-spiced chai, steamed milk, cinnamon.", price:4.75 },
+    { id:7, cat:"Tea", name:"Loose Leaf Green Tea", desc:"Jasmine green tea, brewed to order.", price:3.75 },
+
+    { id:8, cat:"Pastries", name:"Butter Croissant", desc:"Flaky, laminated, baked fresh each morning.", price:3.75 },
+    { id:9, cat:"Pastries", name:"Blueberry Muffin", desc:"Studded with wild blueberries, streusel top.", price:4 },
+    { id:10, cat:"Pastries", name:"Cinnamon Roll", desc:"Soft-baked, cream cheese glaze.", price:4.5, badge:"Chef's Pick" },
+    { id:11, cat:"Pastries", name:"Almond Croissant", desc:"Twice-baked, almond cream, toasted almonds.", price:4.75 },
+
+    { id:12, cat:"Toasts & Sandwiches", name:"Avocado Toast", desc:"Sourdough, smashed avocado, chili flake, lemon.", price:8.5, badge:"Popular" },
+    { id:13, cat:"Toasts & Sandwiches", name:"Egg & Cheese Sandwich", desc:"Fried egg, cheddar, brioche bun.", price:7.5 },
+    { id:14, cat:"Toasts & Sandwiches", name:"Turkey Pesto Panini", desc:"Roasted turkey, pesto, mozzarella, pressed sourdough.", price:9.5 },
+
+    { id:15, cat:"Cold Drinks", name:"Iced Matcha", desc:"Ceremonial matcha over ice, oat milk.", price:5.25 },
+    { id:16, cat:"Cold Drinks", name:"Fresh Orange Juice", desc:"Squeezed to order.", price:4.5 },
+    { id:17, cat:"Cold Drinks", name:"Iced Chai", desc:"House-spiced chai over ice.", price:4.75 },
+  ];
+
+  const CATEGORIES = ["All", ...new Set(MENU.map(d => d.cat))];
+  let activeCategory = "All";
+  let searchTerm = "";
+  let cart = {}; // id -> qty
+
+  const filtersEl = document.getElementById("filters");
+  const menuContainer = document.getElementById("menuContainer");
+  const searchInput = document.getElementById("searchInput");
+
+  function renderFilters(){
+    filtersEl.innerHTML = CATEGORIES.map(cat =>
+      `<button data-cat="${cat}" class="${cat === activeCategory ? 'active' : ''}">${cat}</button>`
+    ).join("");
+    filtersEl.querySelectorAll("button").forEach(btn => {
+      btn.addEventListener("click", () => {
+        activeCategory = btn.dataset.cat;
+        renderFilters();
+        renderMenu();
+      });
+    });
+  }
+
+  function renderMenu(){
+    const term = searchTerm.trim().toLowerCase();
+    const filtered = MENU.filter(d => {
+      const matchesCat = activeCategory === "All" || d.cat === activeCategory;
+      const matchesSearch = !term || d.name.toLowerCase().includes(term) || d.desc.toLowerCase().includes(term);
+      return matchesCat && matchesSearch;
+    });
+
+    if(filtered.length === 0){
+      menuContainer.innerHTML = `<div class="empty-state">No dishes match your search.</div>`;
+      return;
+    }
+
+    const grouped = {};
+    filtered.forEach(d => {
+      grouped[d.cat] = grouped[d.cat] || [];
+      grouped[d.cat].push(d);
+    });
+
+    menuContainer.innerHTML = Object.keys(grouped).map(cat => `
+      <div class="category-block">
+        <div class="category-title">
+          <h2>${cat}</h2>
+          <span class="tag">${grouped[cat].length} dish${grouped[cat].length > 1 ? 'es' : ''}</span>
+        </div>
+        <div class="grid">
+          ${grouped[cat].map(d => `
+            <div class="dish">
+              <div class="dish-top">
+                <span class="dish-name">${d.name}</span>
+                <span class="dish-price">$${d.price.toFixed(2)}</span>
+              </div>
+              <div class="dish-desc">${d.desc}</div>
+              <div class="dish-bottom">
+                ${d.badge ? `<span class="badge">${d.badge}</span>` : `<span></span>`}
+                <button class="add-btn" data-id="${d.id}">+ Add</button>
+              </div>
+            </div>
+          `).join("")}
+        </div>
+      </div>
+    `).join("");
+
+    menuContainer.querySelectorAll(".add-btn").forEach(btn => {
+      btn.addEventListener("click", () => {
+        const id = Number(btn.dataset.id);
+        cart[id] = (cart[id] || 0) + 1;
+        renderCart();
+        btn.textContent = "Added ✓";
+        setTimeout(() => { btn.textContent = "+ Add"; }, 700);
+      });
+    });
+  }
+
+  searchInput.addEventListener("input", (e) => {
+    searchTerm = e.target.value;
+    renderMenu();
+  });
+
+  // ---------- Cart / ticket ----------
+  const ticketToggle = document.getElementById("ticketToggle");
+  const ticketPanel = document.getElementById("ticketPanel");
+  const ticketClose = document.getElementById("ticketClose");
+  const overlay = document.getElementById("overlay");
+  const ticketItems = document.getElementById("ticketItems");
+  const ticketCount = document.getElementById("ticketCount");
+  const subtotalEl = document.getElementById("subtotal");
+  const taxEl = document.getElementById("tax");
+  const totalEl = document.getElementById("total");
+  const checkoutBtn = document.getElementById("checkoutBtn");
+
+  function openTicket(){
+    ticketPanel.classList.add("open");
+    overlay.classList.add("show");
+  }
+  function closeTicket(){
+    ticketPanel.classList.remove("open");
+    overlay.classList.remove("show");
+  }
+  ticketToggle.addEventListener("click", openTicket);
+  ticketClose.addEventListener("click", closeTicket);
+  overlay.addEventListener("click", closeTicket);
+
+  function renderCart(){
+    const entries = Object.entries(cart).filter(([id, qty]) => qty > 0);
+    const totalCount = entries.reduce((sum, [id, qty]) => sum + qty, 0);
+    ticketCount.textContent = totalCount;
+
+    if(entries.length === 0){
+      ticketItems.innerHTML = `<div class="ticket-empty">Your order is empty.<br>Add something delicious.</div>`;
+      subtotalEl.textContent = "$0.00";
+      taxEl.textContent = "$0.00";
+      totalEl.textContent = "$0.00";
+      return;
+    }
+
+    let subtotal = 0;
+    ticketItems.innerHTML = entries.map(([id, qty]) => {
+      const dish = MENU.find(d => d.id === Number(id));
+      const lineTotal = dish.price * qty;
+      subtotal += lineTotal;
+      return `
+        <div class="ticket-item">
+          <div>
+            <div class="ti-name">${dish.name}</div>
+            <div class="ti-price">$${dish.price.toFixed(2)} each</div>
+            <div class="qty-controls">
+              <button data-id="${id}" data-action="dec">−</button>
+              <span>${qty}</span>
+              <button data-id="${id}" data-action="inc">+</button>
+            </div>
+          </div>
+          <div style="text-align:right;">
+            <div class="ti-price" style="color:var(--ink); font-weight:600;">$${lineTotal.toFixed(2)}</div>
+            <button class="ti-remove" data-id="${id}" data-action="remove">Remove</button>
+          </div>
+        </div>
+      `;
+    }).join("");
+
+    const tax = subtotal * 0.08;
+    subtotalEl.textContent = `$${subtotal.toFixed(2)}`;
+    taxEl.textContent = `$${tax.toFixed(2)}`;
+    totalEl.textContent = `$${(subtotal + tax).toFixed(2)}`;
+
+    ticketItems.querySelectorAll("button[data-action]").forEach(btn => {
+      btn.addEventListener("click", () => {
+        const id = btn.dataset.id;
+        const action = btn.dataset.action;
+        if(action === "inc") cart[id]++;
+        if(action === "dec") { cart[id]--; if(cart[id] <= 0) delete cart[id]; }
+        if(action === "remove") delete cart[id];
+        renderCart();
+      });
+    });
+  }
+
+  checkoutBtn.addEventListener("click", () => {
+    const entries = Object.entries(cart).filter(([id, qty]) => qty > 0);
+    if(entries.length === 0){
+      alert("Add a dish to your order first!");
+      return;
+    }
+    alert("Thanks! Your order has been placed. 🍝");
+    cart = {};
+    renderCart();
+    closeTicket();
+  });
+
+  // init
+  renderFilters();
+  renderMenu();
+  renderCart();
+</script>
+
+</body>
+</html>
